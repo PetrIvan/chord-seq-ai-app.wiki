@@ -1,51 +1,92 @@
-## App layout
+# Welcome to the ChordSeqAI Wiki!
 
-![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/a4739028-cfed-495c-b2a1-52c06fb4a023)
+Welcome to your comprehensive guide to exploring and mastering ChordSeqAI, the AI-driven tool that transforms how you compose chord progressions. 
 
-The UI is comprised of a few components, including the timeline, suggestions, model/style selection, transpose/import/export menu, and a chord variation pop-up menu. Keyboard shortcuts, also sometimes called **hotkeys**, are available for most of the functions of the app. When you **hover** over an element of a component, it shows you what happens on click and the shortcut for it. The state of the app, including the chord progression, selected model and style, signature, tempo, and default variants, are **automatically saved** locally in the browser, so the user will not lose progress unless they delete the site data.
+## Getting Started
+* Start by following the [tutorials on YouTube](https://www.youtube.com/playlist?list=PLT4SeTqv-OaknHUttzBYHr2gmKemcEXkp)
+* Take a look at the [README](https://github.com/PetrIvan/chord-seq-ai-app/blob/main/README.md)
+* Learn about the available [features](https://github.com/PetrIvan/chord-seq-ai-app/wiki/Features)
 
-***
+## Support
 
-## Timeline
+This app is currently supported only on desktop devices. A Chromium browser is recommended, as another alternative may not be stable.
 
-![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/39edb1e5-a00c-43bc-a6ba-3a6c5c7ed08b)
+## Usage
 
-At the heart of the app is the timeline, a component in which the **chord progression is built**. The controls are similar to that of video editors, scrolling can be used to zoom in/out, and dragging the middle mouse moves the view.
+Keyboard shortcuts, also sometimes called hotkeys, are available for most of the functions of the app. When you hover over an element of a component, it shows you what happens on click as well as the shortcut for it. The state of the app is automatically saved locally in the browser, so you will not lose progress unless you delete the site data.
 
-A new chord can be **added** by clicking the plus icon above the timeline or by the hotkey `A`. All newly added chords are blank by default (denoted by a question mark), they can be changed for a different chord in the suggestions. By clicking on any chord in the timeline, you select it, which is signalized by appearing in a lighter color. Clicking on an already selected chord deselects it, alternatively, you can use the hotkey `Esc`. **Arrow keys** can be used to navigate the selection of chords. Every time a chord is selected (either by clicking it or by arrow keys), it is played to make it easier to comprehend what the user is composing. Adding a new chord either appends it to the end of the sequence or if any chord is selected, the new chord is inserted right after it. After processing them, there can be a maximum of 255 chords (merging consecutive and ignoring blank chords).
+### Adding and Deleting Chords
 
-The selected chord can be **deleted** by clicking the thrash bin icon (hotkey `Del`). The **duration** a chord spans can be changed by resizing it from the right edge (hover over the right edge of a chord, click, then drag it); the value snaps to the beats. All changes that are made to the sequence, including the selection and deselection of chords, are recorded (up to 64 steps), you can **undo/redo** them by the icons to the left of the thrash bin or by hotkeys `Ctrl + Z`/`Ctrl + Y`.
+The plus icon (shortcut `A`) above the timeline can be used to add a new chord. It is initialized as an empty chord, denoted by `?`. Clicking on it will select it and suggestions will show, selection can also be handled by the arrow keys.
 
-Left to the add/delete/undo/redo controls are the **playback** controls. The middle icon starts and pauses playback (`Space`). When the sequence is playing, the current timestep is visualized by the blue-moving playhead. The position of the playhead can be changed by clicking or dragging on the time ticks (the top and bottom part of the timeline around the chords) both while playing and not. Once the playhead reaches the end of the sequence, the playback ends and the playhead jumps back to the start of the sequence. The left metronome icon enables and disables the metronome (`M`). The tempo of the playback in beats per minute can be changed from the right settings icon.
+The selected chord can be deleted by the delete icon (`Del`) located next to the plus icon. If you accidentally delete something, you can undo and redo the changes by the arrow icons (`Ctrl + Z`, `Ctrl + Y`).
 
-The **signature** (the number of beats per measure) of the chord progression can be customized by clicking on the signature in the left part of the timeline. When the signature changes, the chord durations remain constant, adapting to the new values. The signature is also visualized by the ticks at the top and bottom of the timeline, where a slightly larger tick denotes the boundary of two measures.
+### Suggestions
 
-## Suggestions
+Located below the timeline. Clicking on any suggested chord will replace the selected chord with it. You can search the chords by their symbol or by the notes. If you cannot find the chord you are looking for, try enabling `Include Variants`.
 
-![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/afbad6bf-302c-4141-b744-4ab028bca1e6)
+### Timeline Controls
 
-When any chord is selected, the suggestions for the chord given its preceding chords are available. You can scroll to see more suggestions. By clicking on any suggested chord, the selected chord is **replaced** with the suggestion, and the new chord is played. The suggested chords are colored from purple to black and sorted by the probability predicted by the model, which can be seen when you hover over the suggestion. The coloring decay can be controlled by the decay slider at the top right corner. Note that logarithmic coloring is used instead of linear to make less probable chords still visible, which provides a more natural way to think about the predictions of the model.
+Similar to that of video editors. Scroll the mouse wheel to zoom in/out, dragging the mouse wheel will move the view. Chords cannot be shuffled around.
 
-Specific chords can also be **searched** from the top left search bar, if you do not find what you want, try enabling _Include variants_, as the chord you are searching for may be a variant of another base chord (e.g. Am7 and C6 are variants of the same chord, as they are the inversions of each other). You can also **filter** the chords by the notes used under the piano icon, which opens a virtual keyboard on which you can enter the notes by clicking on individual keys. When any search query is applied, an icon to clear the search results is shown (queries are cleared when clicked on).
+### Specifying Duration
 
-Suggestions may take a while to load, as the model runs locally in the browser using the ONNX runtime. Note that once a suggestion is made, it is cached for later use (up to 32 predictions are cached, after that the first ones are removed to free the memory).
+You can drag the right edge of the chord to make it span a different duration. It will snap to the ticks at the top and bottom of the timeline.
 
-## Model and style selection
+### Customizing Signature
 
-![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/42425abd-d056-48e1-aa58-f366585b5b9f)
+A 4/4 signature is the most common in Western music, but you may need another variant. Simply clicking on the signature will display a menu to change it to something else.
 
-From the upper left menu, you can select the model you want to use for suggestions by clicking on it and selecting another variant from the dropdown. A larger model may produce better suggestions at the cost of a longer inference time. When a Conditional model is selected, a style (respectively the condition) menu can be opened by clicking the right part of this component. Two tabs are included in the style selection, the genre and the decade. By clicking on any style element from the dropdown, its state changes (enabling/disabling it). Multiple genres and decades can be selected. Additionally, the relative weighting of each of the styles can be specified. We suggest using small integer values to make it easy to think about; behind the scenes, the weights get normalized to sum to one either way. Since the applied style changes the predictions of the models, the suggestions are updated on every change. The genres are sorted by their occurrence in the dataset.
+### Playback
 
-## Transpose/Import/Export
+Clicking on the play icon (`Space`) will start the playback. The blue playhead will start moving and chords playing, clicking on the icon again will pause it. You can move the playhead by clicking or dragging your mouse on the ticks, but letting the playback finish will automatically move the playhead to the start.
 
-![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/4648d292-6578-448c-9d59-3047e9c81b8a)
+A metronome can be turned on (`M`) and the tempo (in beats per minute) can be specified from the icons next to the middle play icon.
 
-The chord sequence can be easily **transposed** under the left icon of this menu. Positive integer values transpose by that number of semitones up, while negative transpose down. The sequence can be **exported** to a `.chseq` or `.mid` format under the right icon, corresponding to a custom format (preferred for saving/loading sequences; it is just JSON in the background), and MIDI (for use in other music production software), respectively. Imports are done under the middle icon, again, you can **import** a `.chseq` or `.mid` file. Manually editing the `.chseq` file may cause a corrupted state of the app after import, which can be fixed by clearing the site data. Imported MIDI files should be single track, only with the chords in a condensed format (without arpeggios, strummed chords, and other variants), without other voices (such as percussion and melodies). If a chord is not recognized or there are no notes in the MIDI file (corresponding to a rest), it will be replaced by the unknown token (denoted by a question mark).
+### Selecting Models and Styles
 
-## Chord variants
+The base Transformer S model may not be enough for you as you may want to also try applying some custom styles to the recommendations. Clicking on the top menu will allow you to change the model.
 
-![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/242f4ac7-a731-4e3b-8abc-2c94bb529196)
+Recurrent Network is the simplest, fastest model, but it may not have enough capacity to suit your needs. We recommend using this model only on slower devices.
 
-Given the data processing methods used, the inversions of chords as well as other voicings are mapped to the same token. Therefore, to make the app more intuitive, you can choose the variant of any chord, both in the timeline and in the suggestions. This menu can be opened by **right-clicking** on any chord. A visualization of the notes the chord is comprised of is shown on a virtual keyboard and other chord variants are under it. Upon clicking on any other variant, it will be again visualized and played. When this menu is open from the timeline, the newly selected variant can be either applied once (only to that chord) or to all (replacing all of the same chords with this variant). When it is open from the suggestions, it can be used once (replacing the selected chord with this variant) or set as default (which makes it the preferred variant in the suggestions). You can close this menu from the close icon (alternatively `Esc`).
+Transformer models and their S, M, and L variants (standing for small, medium, and large) are a better option. A bigger model may produce better suggestions at the cost of slower inference.
 
-Even though it may be tempting to use chord variants to compose the chord voicings, this is not a recommended approach, as variants were only added to make searching for chords more intuitive and allow multiple possible notations to be used. Instead, this app should only be utilized for the base chord progressions and the voicings should be made in another music production software (after exporting it to the MIDI format).
+Conditional Transformer models allow you to also choose the specific genre and decade of the chord progression you are composing. A new part will show next to the name of the model, where you can select the style you are going for. Multiple genres can be selected and custom weighting can be applied to put a higher emphasis on a specific style.
+
+### Transpose, Import, Export
+
+The transposition is done from the left icon at the top right menu. Negative semitone values can be entered to transpose down.
+
+You can import and export the sequence you are composing in the `.chseq` format (recommended for saving), but you can also use MIDI files. If you somehow manage to break the app by importing an invalid file, you can clear the browser site data to fix the problem (in Google Chrome under `Settings > Site Settings > View permissions and data stored across sites` find `localhost` and delete it).
+
+### Chord Variants
+
+Recommended for more advanced users. By right-clicking on any chord (either in the timeline or in suggestions), you can specify which variant to use (usually, alternative notations or inversions). Clicking on any alternative will change the visualization on the piano. When this menu is open from the timeline, the newly selected variant can be either applied once (only to that chord) or to all (replacing all of the same chords with this variant). When it is open from the suggestions, it can be used once (replacing the selected chord with this variant) or set as default (which makes it the preferred variant in the suggestions). You can close this menu from the close icon (alternatively `Esc`).
+
+While you might try to use variants to compose chord voicings, this is not recommended. Only use chord variants when you specifically want to use another symbol for that chord.
+
+Scientific pitch notation, also known as American standard pitch notation, is used. Sharps are used instead of flats for note names to make the notation easier to read and understand.
+
+For a list of all available features, check out section 4.3 in the [technical report](https://github.com/StudentTraineeCenter/chord-seq-ai/blob/master/Report/report.pdf).
+
+## FAQ
+
+**Q: How can ChordSeqAI be used for professional music production? Is attribution required for the chord progressions?**
+
+**A:** You can export the produced chord progressions as a MIDI file and use it in a different music production software (e.g. in DAWs). Everything you produce using this app is yours, therefore no attribution is needed.
+
+**Q: What information do the models use to produce suggestions?**
+
+**A:** The preceding chords without their variants are used. The duration of a chord is ignored for now, consecutive chords get merged.
+
+**Q: Is there any limit to the number of chords per sequence that can be entered?**
+
+**A:** There can be a maximum of 255 chords (after removing duplicates and empty chords) due to the restrictions of the models.
+
+**Q: Is AI trained on my artworks?**
+
+**A:** Your data remains private and is not used for training our AI models. All processing occurs locally in your browser.
+
+**Q: What kind of user data does ChordSeqAI track?**
+
+**A:** ChordSeqAI employs [Umami Analytics](https://umami.is) for basic usage statistics, focusing on privacy and anonymity. We collect minimal, anonymized data solely to enhance app functionality and user experience. No personal or detailed usage data is tracked.
