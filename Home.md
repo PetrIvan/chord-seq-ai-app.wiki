@@ -1,4 +1,4 @@
-## General Architecture
+## App layout
 
 ![image](https://github.com/PetrIvan/chord-seq-ai-app/assets/59367693/a4739028-cfed-495c-b2a1-52c06fb4a023)
 
