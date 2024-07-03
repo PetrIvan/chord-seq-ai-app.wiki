@@ -90,3 +90,7 @@ For a list of all available features, check out section 4.3 in the [technical re
 **Q: What kind of user data does ChordSeqAI track?**
 
 **A:** ChordSeqAI employs [Umami Analytics](https://umami.is) for basic usage statistics, focusing on privacy and anonymity. We collect minimal, anonymized data solely to enhance app functionality and user experience. No personal or detailed usage data is tracked.
+
+***
+
+[Next: Features](https://github.com/PetrIvan/chord-seq-ai-app/wiki/Features)
