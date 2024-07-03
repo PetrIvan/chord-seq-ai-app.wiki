@@ -10,3 +10,8 @@
 | `Spacebar`             | Start/pause playback                         |
 | `M`                    | Enable/disable metronome                     |
 | `1`,`2`, ..., `9`, `0` | Use the first, second, ..., tenth suggestion |
+
+
+***
+
+[Next: Community & Socials](https://github.com/PetrIvan/chord-seq-ai-app/wiki/Community-&-Socials)
