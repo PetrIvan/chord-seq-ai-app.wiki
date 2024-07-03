@@ -51,3 +51,7 @@ The chord sequence can be easily **transposed** under the left icon of this menu
 Given the data processing methods used, the inversions of chords as well as other voicings are mapped to the same token. Therefore, to make the app more intuitive, you can choose the variant of any chord, both in the timeline and in the suggestions. This menu can be opened by **right-clicking** on any chord. A visualization of the notes the chord is comprised of is shown on a virtual keyboard and other chord variants are under it. Upon clicking on any other variant, it will be again visualized and played. When this menu is open from the timeline, the newly selected variant can be either applied once (only to that chord) or to all (replacing all of the same chords with this variant). When it is open from the suggestions, it can be used once (replacing the selected chord with this variant) or set as default (which makes it the preferred variant in the suggestions). You can close this menu from the close icon (alternatively `Esc`).
 
 Even though it may be tempting to use chord variants to compose the chord voicings, this is not a recommended approach, as variants were only added to make searching for chords more intuitive and allow multiple possible notations to be used. Instead, this app should only be utilized for the base chord progressions and the voicings should be made in another music production software (after exporting it to the MIDI format).
+
+***
+
+[Next: Keyboard Shortcuts](https://github.com/PetrIvan/chord-seq-ai-app/wiki/Keyboard-Shortcuts)
